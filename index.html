@@ -48,6 +48,7 @@
             <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-navy-800">
                 <a href="#alojamentos" class="hover:text-sea-600 transition-colors" data-i18n="nav_alojamentos">Alojamentos</a>
                 <a href="#simulador" class="hover:text-sea-600 transition-colors" data-i18n="nav_simulador">Simulador & Reservas</a>
+                <a href="#avaliacoes" class="hover:text-sea-600 transition-colors" data-i18n="nav_avaliacoes">Avaliações</a>
                 <a href="#pagamentos" class="hover:text-sea-600 transition-colors" data-i18n="nav_pagamentos">Pagamentos</a>
                 <a href="#explorar" class="hover:text-sea-600 transition-colors" data-i18n="nav_explorar">Figueira da Foz</a>
                 <a href="#localizacao" class="hover:text-sea-600 transition-colors" data-i18n="nav_localizacao">Localização</a>
@@ -378,6 +379,27 @@
         </div>
     </section>
 
+    <!-- Secção de Avaliações de Hóspedes -->
+    <section id="avaliacoes" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+                <span class="text-sea-600 font-semibold text-xs uppercase tracking-widest" data-i18n="rev_etiqueta">Prova Social</span>
+                <h2 class="text-3xl font-bold text-navy-900 mt-1" data-i18n="rev_titulo">O Que Dizem os Nossos Hóspedes</h2>
+                <p class="text-navy-800/70 mt-1 text-sm" data-i18n="rev_sub">Comentários reais de estadias em Buarcos nas principais plataformas e reservas diretas</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2" id="filtros-avaliacoes">
+                <button type="button" data-filtro="todos" onclick="filtrarAvaliacoes('todos')" class="filtro-rev-btn bg-navy-900 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all cursor-pointer" data-i18n="rev_filtro_todos">Todos</button>
+                <button type="button" data-filtro="cristal_mar" onclick="filtrarAvaliacoes('cristal_mar')" class="filtro-rev-btn bg-white hover:bg-sea-100 text-navy-900 border border-sea-200 text-xs font-bold px-4 py-2 rounded-xl transition-all cursor-pointer">Cristal Mar</button>
+                <button type="button" data-filtro="tonay_sol" onclick="filtrarAvaliacoes('tonay_sol')" class="filtro-rev-btn bg-white hover:bg-sea-100 text-navy-900 border border-sea-200 text-xs font-bold px-4 py-2 rounded-xl transition-all cursor-pointer">Tonay Sol</button>
+            </div>
+        </div>
+
+        <div id="lista-avaliacoes" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-3xl p-6 border border-sea-200/70 text-sm text-navy-800/70">A carregar avaliações...</div>
+        </div>
+    </section>
+
     <!-- Secção Informativa de Pagamentos -->
     <section id="pagamentos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-sea-200/70 text-center max-w-4xl mx-auto">
@@ -576,6 +598,7 @@
                 meta_title: "Buarcos & Sea Accommodation - Alojamento Local em Figueira da Foz",
                 nav_alojamentos: "Alojamentos",
                 nav_simulador: "Simulador & Reservas",
+                nav_avaliacoes: "Avaliações",
                 nav_pagamentos: "Pagamentos",
                 nav_explorar: "Figueira da Foz",
                 nav_localizacao: "Localização",
@@ -617,6 +640,11 @@
                 res_taxa: "Taxa Turística F. Foz:",
                 res_total: "Total Final com Taxas:",
                 btn_pagar: "Prosseguir para Pagamento Seguro",
+                rev_etiqueta: "Prova Social",
+                rev_titulo: "O Que Dizem os Nossos Hóspedes",
+                rev_sub: "Comentários reais de estadias em Buarcos nas principais plataformas e reservas diretas",
+                rev_filtro_todos: "Todos",
+                rev_sem_resultados: "Ainda não existem avaliações registadas para este filtro.",
                 pay_titulo: "Formas de Pagamento 100% Seguras",
                 pay_sub: "Selecione o método pretendido para concluir a sua reserva:",
                 pay_cert: "Plataforma Certificada",
@@ -708,6 +736,7 @@
                 meta_title: "Buarcos & Sea Accommodation - Vacation Rentals in Figueira da Foz",
                 nav_alojamentos: "Accommodations",
                 nav_simulador: "Simulator & Booking",
+                nav_avaliacoes: "Reviews",
                 nav_pagamentos: "Payments",
                 nav_explorar: "Figueira da Foz",
                 nav_localizacao: "Location",
@@ -749,6 +778,11 @@
                 res_taxa: "Tourist Tax F. Foz:",
                 res_total: "Final Total with Taxes:",
                 btn_pagar: "Proceed to Secure Payment",
+                rev_etiqueta: "Social Proof",
+                rev_titulo: "What Our Guests Say",
+                rev_sub: "Real guest reviews from stays in Buarcos across booking platforms and direct bookings",
+                rev_filtro_todos: "All",
+                rev_sem_resultados: "No reviews found for this filter yet.",
                 pay_titulo: "100% Secure Payment Methods",
                 pay_sub: "Select your preferred method to complete your booking:",
                 pay_cert: "Certified Platform",
@@ -840,6 +874,7 @@
                 meta_title: "Buarcos & Sea Accommodation - Location de Vacances à Figueira da Foz",
                 nav_alojamentos: "Logements",
                 nav_simulador: "Simulateur & Réservation",
+                nav_avaliacoes: "Avis",
                 nav_pagamentos: "Paiements",
                 nav_explorar: "Figueira da Foz",
                 nav_localizacao: "Emplacement",
@@ -881,6 +916,11 @@
                 res_taxa: "Taxe de Séjour F. Foz:",
                 res_total: "Total Final avec Taxes:",
                 btn_pagar: "Procéder au Paiement Sécurisé",
+                rev_etiqueta: "Preuve Sociale",
+                rev_titulo: "Ce Que Disent Nos Voyageurs",
+                rev_sub: "Avis authentiques de séjours à Buarcos sur les plateformes et en réservation directe",
+                rev_filtro_todos: "Tous",
+                rev_sem_resultados: "Aucun avis disponible pour ce filtre pour le moment.",
                 pay_titulo: "Modes de Paiement 100% Sécurisés",
                 pay_sub: "Sélectionnez votre méthode préférée pour finaliser la réservation :",
                 pay_cert: "Plateforme Certifiée",
@@ -972,6 +1012,7 @@
                 meta_title: "Buarcos & Sea Accommodation - Alquiler Vacacional en Figueira da Foz",
                 nav_alojamentos: "Alojamientos",
                 nav_simulador: "Simulador y Reservas",
+                nav_avaliacoes: "Opiniones",
                 nav_pagamentos: "Pagos",
                 nav_explorar: "Figueira da Foz",
                 nav_localizacao: "Ubicación",
@@ -1013,6 +1054,11 @@
                 res_taxa: "Tasa Turística F. Foz:",
                 res_total: "Total Final con Tasas:",
                 btn_pagar: "Proceder al Pago Seguro",
+                rev_etiqueta: "Prueba Social",
+                rev_titulo: "Lo Que Dicen Nuestros Huéspedes",
+                rev_sub: "Comentarios reales de estancias en Buarcos en plataformas y reservas directas",
+                rev_filtro_todos: "Todos",
+                rev_sem_resultados: "Aún no hay opiniones registradas para este filtro.",
                 pay_titulo: "Métodos de Pago 100% Seguros",
                 pay_sub: "Seleccione su método preferido para completar su reserva:",
                 pay_cert: "Plataforma Certificada",
@@ -1120,6 +1166,10 @@
 
             if (typeof inicializarCalendario === 'function') {
                 inicializarCalendario();
+            }
+
+            if (typeof renderizarAvaliacoes === 'function') {
+                renderizarAvaliacoes();
             }
         }
     </script>
@@ -1674,11 +1724,89 @@
             }
         }
 
+        let todasAvaliacoes = [];
+        let filtroAvaliacaoAtual = 'todos';
+
+        function escaparHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function renderizarAvaliacoes() {
+            const container = document.getElementById('lista-avaliacoes');
+            if (!container) return;
+
+            const lang = localStorage.getItem('buarcos_lang') || 'pt';
+            const t = traducoes[lang] || traducoes['pt'];
+
+            const lista = filtroAvaliacaoAtual === 'todos'
+                ? todasAvaliacoes
+                : todasAvaliacoes.filter(item => item.apartamento === filtroAvaliacaoAtual);
+
+            document.querySelectorAll('.filtro-rev-btn').forEach(btn => {
+                const ativo = btn.getAttribute('data-filtro') === filtroAvaliacaoAtual;
+                btn.className = ativo
+                    ? 'filtro-rev-btn bg-navy-900 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all cursor-pointer'
+                    : 'filtro-rev-btn bg-white hover:bg-sea-100 text-navy-900 border border-sea-200 text-xs font-bold px-4 py-2 rounded-xl transition-all cursor-pointer';
+            });
+
+            if (!lista.length) {
+                container.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 border border-sea-200/70 text-center text-sm text-navy-800/70">${escaparHtml(t.rev_sem_resultados)}</div>`;
+                return;
+            }
+
+            container.innerHTML = lista.map(item => {
+                const texto = typeof item.comentario === 'object'
+                    ? (item.comentario[lang] || item.comentario.pt || item.comentario.en || '')
+                    : (item.comentario || '');
+                const nomeApt = item.apartamento === 'tonay_sol' ? 'Tonay Sol' : 'Cristal Mar';
+
+                return `
+                    <article class="bg-white rounded-3xl p-6 shadow-sm border border-sea-200/70 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sea-100 text-navy-900">${escaparHtml(nomeApt)}</span>
+                                <span class="text-xs font-extrabold text-sea-600">${escaparHtml(item.nota || '5★')}</span>
+                            </div>
+                            <p class="text-sm text-navy-800/85 leading-relaxed mb-5">"${escaparHtml(texto)}"</p>
+                        </div>
+                        <div class="pt-4 border-t border-sea-100 flex items-center justify-between text-xs text-navy-800/70">
+                            <div>
+                                <span class="font-bold text-navy-900 block">${escaparHtml(item.nome || 'Hóspede')}</span>
+                                <span>${escaparHtml(item.pais || '')}${item.dataEstadia ? ` • ${escaparHtml(item.dataEstadia)}` : ''}</span>
+                            </div>
+                            <span class="font-semibold text-navy-800 bg-sand-100 px-2.5 py-1 rounded-lg border border-sea-200/60">${escaparHtml(item.plataforma || 'Verificada')}</span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function filtrarAvaliacoes(filtro) {
+            filtroAvaliacaoAtual = filtro;
+            renderizarAvaliacoes();
+        }
+
+        async function carregarAvaliacoes() {
+            try {
+                const res = await fetch(`/api/avaliacoes?t=${Date.now()}`);
+                const json = await res.json();
+                if (json.success && Array.isArray(json.data)) {
+                    todasAvaliacoes = json.data;
+                }
+            } catch (err) {
+                console.error('Erro ao carregar avaliações:', err);
+            }
+            renderizarAvaliacoes();
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const idiomaSalvo = localStorage.getItem('buarcos_lang') || 'pt';
             const seletor = document.getElementById('seletor-idioma');
             if (seletor) seletor.value = idiomaSalvo;
             mudarIdioma(idiomaSalvo);
+            carregarAvaliacoes();
 
             setTimeout(() => {
                 inicializarCalendario();
